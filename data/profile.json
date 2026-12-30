@@ -1,0 +1,248 @@
+{
+ "as_of": "2026-12-29",
+ "login": "sadowee",
+ "name": "ts",
+ "bio": "a data engineer just trying to make it in life | cs @ ucd.",
+ "totals": {
+  "commits": 180,
+  "pull_requests": 28,
+  "contributions": 211
+ },
+ "current_streak": 7,
+ "best_streak": 7,
+ "languages": [
+  "JavaScript",
+  "Python",
+  "CSS",
+  "HTML"
+ ],
+ "projects": [
+  {
+   "name": "SkiPS",
+   "description": "Ski navigation for Alta Badia: routes over lifts and pistes, live on a 3D map",
+   "language": "JavaScript",
+   "stars": 0
+  },
+  {
+   "name": "pipefault",
+   "description": "Inject reproducible data faults into a pipeline and check that its data contracts still hold.",
+   "language": "Python",
+   "stars": 0
+  }
+ ],
+ "commits": [
+  {
+   "repo": "pipefault",
+   "message": "chore: prepare the 0.9.0 release"
+  },
+  {
+   "repo": "pipefault",
+   "message": "feat: test SQL files with DuckDB"
+  },
+  {
+   "repo": "SkiPS",
+   "message": "Valleys as a see-through sheet, and calmer questions"
+  },
+  {
+   "repo": "SkiPS",
+   "message": "Home and search as one see-through sheet"
+  },
+  {
+   "repo": "SkiPS",
+   "message": "Family groups with live locations, and a see-through navigation screen"
+  },
+  {
+   "repo": "SkiPS",
+   "message": "Reroute from the top of a lift you are riding, and a calmer route preview"
+  },
+  {
+   "repo": "SkiPS",
+   "message": "Find lifts by their village, add missed slopes, drop lifts that are gone"
+  },
+  {
+   "repo": "SkiPS",
+   "message": "Say when a lift or piste has no official status, and correct the matches"
+  },
+  {
+   "repo": "SkiPS",
+   "message": "All 12 valleys, open and closed status, and valleys saved for offline use"
+  },
+  {
+   "repo": "SkiPS",
+   "message": "Design the screens for all valleys and closures"
+  },
+  {
+   "repo": "SkiPS",
+   "message": "Plan all valleys with open and closed status"
+  },
+  {
+   "repo": "pipefault",
+   "message": "chore: prepare the 0.8.0 release"
+  },
+  {
+   "repo": "SkiPS",
+   "message": "Add the live address and a one-line deploy"
+  },
+  {
+   "repo": "pipefault",
+   "message": "feat: start with one command, from a file and its data"
+  }
+ ],
+ "calendar": [
+  [
+   "2026-12-23",
+   1
+  ],
+  [
+   "2026-12-24",
+   2
+  ],
+  [
+   "2026-12-25",
+   4
+  ],
+  [
+   "2026-12-26",
+   3
+  ],
+  [
+   "2026-12-27",
+   2
+  ],
+  [
+   "2026-12-28",
+   1
+  ],
+  [
+   "2026-12-29",
+   1
+  ]
+ ],
+ "sources": [
+  {
+   "repo": "pipefault",
+   "path": "src/pipefault/runner.py",
+   "lines": [
+    "def _check(",
+    "  assertion: Assertion,",
+    "  output: pl.DataFrame,",
+    "  baseline: pl.DataFrame,",
+    "  evaluate: Callable[[pl.DataFrame, pl.DataFrame], CheckOutcome] | None = None,",
+    ") -> AssertionResult:",
+    "  evaluate = evaluate or assertion.evaluate",
+    "  try:",
+    "    outcome = evaluate(output, baseline)",
+    "  except KeyboardInterrupt:",
+    "    raise",
+    "  except BaseException as error:  # Polars panics are not Exceptions",
+    "    return AssertionResult(",
+    "      name=assertion.name,",
+    "      type=assertion.type,",
+    "      status=Status.ERROR,",
+    "      blocking=assertion.blocking,",
+    "      message=f\"this check could not run ({type(error).__name__})\",",
+    "    )",
+    "  status = Status(outcome.state)",
+    "  if status is Status.FAILED and not assertion.blocking:",
+    "    status = Status.WARNING",
+    "  return AssertionResult(",
+    "    name=assertion.name,",
+    "    type=assertion.type,",
+    "    status=status,"
+   ]
+  },
+  {
+   "repo": "SkiPS",
+   "path": "app/status.js",
+   "lines": [
+    "export function createStatus(data) {",
+    "  let changed = () => {}",
+    "  const status = {",
+    "    value: null,",
+    "    onChange(fn) { changed = fn },",
+    "    async load() {",
+    "      try {",
+    "        const res = await fetch(URL, { signal: AbortSignal.timeout(10000), credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' })",
+    "        if (!res.ok) return false",
+    "        const open = parse(await res.json()), checked = Date.now()",
+    "        status.value = readStatus(data, open, checked)",
+    "        try { localStorage.setItem(KEY, JSON.stringify({ checked, open: [...open] })) } catch {}",
+    "        changed(status.value)",
+    "        return true",
+    "      } catch { return false }",
+    "    },",
+    "  }",
+    "  try {",
+    "    const { open, checked } = JSON.parse(localStorage.getItem(KEY))",
+    "    if (open.length) status.value = readStatus(data, new Map(open), checked)",
+    "  } catch {}",
+    "  return status",
+    "}"
+   ]
+  },
+  {
+   "repo": "pipefault",
+   "path": "src/pipefault/models.py",
+   "lines": [
+    "class Status(StrEnum):",
+    "  \"\"\"Result of one assertion or one scenario.\"\"\"",
+    "",
+    "  PASSED = \"passed\"",
+    "  FAILED = \"failed\"",
+    "  WARNING = \"warning\"",
+    "  SKIPPED = \"skipped\"",
+    "  ERROR = \"error\"",
+    "",
+    "",
+    "class SuiteStatus(StrEnum):",
+    "  \"\"\"Result of a whole run.\"\"\"",
+    "",
+    "  PASSED = \"passed\"",
+    "  FAILED = \"failed\"",
+    "  WARNING = \"warning\"",
+    "  SKIPPED = \"skipped\"",
+    "  BASELINE_INVALID = \"baseline_invalid\"",
+    "  ERROR = \"error\"",
+    "",
+    "",
+    "EXIT_CONFIG_ERROR = 2",
+    "EXIT_CODES = {",
+    "  SuiteStatus.PASSED: 0,",
+    "  SuiteStatus.WARNING: 0,",
+    "  SuiteStatus.SKIPPED: 0,"
+   ]
+  },
+  {
+   "repo": "SkiPS",
+   "path": "app/offline.js",
+   "lines": [
+    "const cached = async cache => new Set((await cache.keys()).map(r => r.url))",
+    "",
+    "// One queue for all callers, so two valleys at once still mean six requests.",
+    "let running = 0",
+    "const queue = []",
+    "async function slot(job) {",
+    "  while (running >= PARALLEL) await new Promise(r => queue.push(r))",
+    "  running++",
+    "  try { return await job() } finally { running--; queue.shift()?.() }",
+    "}",
+    "",
+    "async function get(cache, file, stopped) {",
+    "  for (let i = 1; ; i++) {",
+    "    if (stopped()) return",
+    "    let code = 'offline'",
+    "    try {",
+    "      const res = await fetch(file, { signal: AbortSignal.timeout(30000) })",
+    "      // A hotel's sign-in page answers 200 with HTML: never keep that as a map.",
+    "      if (res.ok && !res.headers.get('content-type')?.startsWith('text/html')) {",
+    "        const body = await res.blob()",
+    "        if (stopped()) return",
+    "        try {",
+    "          return await cache.put(file, new Response(body, { headers: res.headers }))",
+    "        } catch (e) { throw e.name === 'QuotaExceededError' ? fail('full') : e }",
+    "      }",
+    "      code = 'failed'"
+   ]
+  }
+ ]
+}
