@@ -1,14 +1,14 @@
 {
- "as_of": "2026-12-31",
+ "as_of": "2027-01-01",
  "login": "sadowee",
  "name": "ts",
- "bio": "a data engineer just trying to make it in life | cs @ ucd",
+ "bio": "data engineer | cs @ ucd",
  "totals": {
   "commits": 185,
   "pull_requests": 28,
   "contributions": 217
  },
- "current_streak": 8,
+ "current_streak": 0,
  "best_streak": 8,
  "languages": [
   "JavaScript",
@@ -19,7 +19,7 @@
  "projects": [
   {
    "name": "SkiPS",
-   "description": "Ski navigation for Alta Badia: routes over lifts and pistes, live on a 3D map",
+   "description": "Ski navigation for Dolomiti Superski: routes over lifts and pistes, live on a 3D map",
    "language": "JavaScript",
    "stars": 0
   },
