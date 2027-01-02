@@ -1,20 +1,21 @@
 {
- "as_of": "2027-01-01",
+ "as_of": "2027-01-02",
  "login": "sadowee",
  "name": "ts",
  "bio": "data engineer | cs @ ucd",
  "totals": {
-  "commits": 185,
-  "pull_requests": 28,
-  "contributions": 217
+  "commits": 192,
+  "pull_requests": 30,
+  "contributions": 227
  },
- "current_streak": 0,
- "best_streak": 8,
+ "current_streak": 10,
+ "best_streak": 10,
  "languages": [
   "JavaScript",
   "Python",
   "CSS",
-  "HTML"
+  "HTML",
+  "Shell"
  ],
  "projects": [
   {
@@ -31,6 +32,26 @@
   }
  ],
  "commits": [
+  {
+   "repo": "scan",
+   "message": "Initial commit"
+  },
+  {
+   "repo": "pipefault",
+   "message": "chore: prepare the 0.10.0 release"
+  },
+  {
+   "repo": "pipefault",
+   "message": "docs: show SQL, Snowflake and dbt in the README"
+  },
+  {
+   "repo": "pipefault",
+   "message": "feat: test Snowflake SQL and dbt models with DuckDB"
+  },
+  {
+   "repo": "pipefault",
+   "message": "docs: design Snowflake and dbt support"
+  },
   {
    "repo": "SkiPS",
    "message": "New app icon: a map pin with two ski tracks"
@@ -66,26 +87,6 @@
   {
    "repo": "SkiPS",
    "message": "Reroute from the top of a lift you are riding, and a calmer route pre\u2026"
-  },
-  {
-   "repo": "SkiPS",
-   "message": "Find lifts by their village, add missed slopes, drop lifts that are gone"
-  },
-  {
-   "repo": "SkiPS",
-   "message": "Say when a lift or piste has no official status, and correct the matches"
-  },
-  {
-   "repo": "SkiPS",
-   "message": "All 12 valleys, open and closed status, and valleys saved for offline\u2026"
-  },
-  {
-   "repo": "SkiPS",
-   "message": "Design the screens for all valleys and closures"
-  },
-  {
-   "repo": "SkiPS",
-   "message": "Plan all valleys with open and closed status"
   }
  ],
  "calendar": [
@@ -119,6 +120,14 @@
   ],
   [
    "2026-12-30",
+   2
+  ],
+  [
+   "2026-12-31",
+   1
+  ],
+  [
+   "2027-01-01",
    2
   ]
  ],
